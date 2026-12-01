@@ -428,7 +428,9 @@
       var key = practice.getAttribute("data-step");
       if (state.steps[key]) delete state.steps[key]; else state.steps[key] = true;
       persist();
+      var scrollPosition = window.scrollY;
       render();
+      window.scrollTo(0, scrollPosition);
       toast(state.steps[key] ? "Practice recorded. This is a self-report." : "Practice record cleared.");
       return;
     }
@@ -444,7 +446,9 @@
       if (!topic(id) || !statusNames[event.target.value]) return;
       state.topics[id] = event.target.value;
       persist();
+      var scrollPosition = window.scrollY;
       render();
+      window.scrollTo(0, scrollPosition);
       toast("Knowledge progress updated.");
     }
   });
