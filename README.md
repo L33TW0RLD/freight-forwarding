@@ -4,7 +4,10 @@ A **personal, offline-first road-freight learning notebook**. The project follow
 
 ## Boundaries
 
-- **In scope:** simple Irish domestic road freight, a fictional self-employed forwarder, progressively deeper case studies, prerequisite knowledge, personal notes, a local HTML reader.
+**Place A and Place B are deliberately abstract.** The opening case assumes no specific country, road, distance, carrier rate or transport legislation. Geographic and regulatory detail will be introduced only when a later case needs it.
+
+
+- **In scope:** a generalized domestic road-freight setting, a fictional self-employed forwarder, progressively deeper case studies, prerequisite knowledge, personal notes, a local HTML reader.
 - **Not in scope:** sea/air transport, an operational transport management system, carrier integrations, quoting tools, cloud accounts, artificial gamification or a backend service.
 
 ## Open locally
@@ -13,7 +16,7 @@ Download or clone this repository. Open **`index.html`** in a desktop browser. N
 
 ## How to use
 
-1. Read **Case 001** (one pallet from Navan to Dublin).
+1. Read **Case 001** (one pallet from Place A to Place B).
 2. Follow the case stage's knowledge prerequisites into the **Manual**.
 3. Self-assess each knowledge topic as *New*, *Exploring*, or *Applied*. These indicate study progress, **not professional accreditation**.
 4. Keep personal notes in the reader, and use **Export notebook** regularly to download a backup of notes and progress. **Import notebook** restores that backup.
