@@ -3,7 +3,7 @@ window.FREIGHT_BOOK = {
   version: "0.1.0",
   title: "Freight Forwarding",
   subtitle: "A living manual, built one road-freight case at a time.",
-  scope: "Domestic road freight · Ireland · Independent forwarder",
+  scope: "Domestic road freight · Generalized · Independent forwarder",
   character: {
     name: "The Forwarder",
     startingRole: "Observer",
@@ -25,7 +25,7 @@ window.FREIGHT_BOOK = {
         "The forwarder's exact contractual role must be established. Acting as an agent and contracting as principal can lead to different obligations.",
         "Having no truck does not mean having no commercial or legal responsibilities."
       ],
-      example: "In our fictional case, the forwarder receives the enquiry and arranges a haulier to drive the pallet to Dublin.",
+      example: "In our fictional case, the forwarder receives the enquiry and arranges a haulier to drive the pallet to Place B.",
       question: "Can you describe the customer, forwarder and haulier as three distinct parties, without confusing their responsibilities?",
       related: ["K03", "K08"],
       maturity: "introductory"
@@ -51,7 +51,7 @@ window.FREIGHT_BOOK = {
         "Identify loading/unloading arrangements and any equipment the sender or receiver expects.",
         "Record unknowns explicitly instead of assuming they are standard."
       ],
-      example: "Navan to Dublin, next working day. Exact addresses, receiving hours and unloading equipment are still unknown.",
+      example: "Place A to Place B, next working day. Exact addresses, receiving hours and unloading equipment are still unknown.",
       question: "Can you write a minimum enquiry checklist without making up missing facts?",
       related: ["K02", "K05"],
       maturity: "introductory"
@@ -142,7 +142,7 @@ window.FREIGHT_BOOK = {
         "Differences, shortages, damage or refusal to receive goods cannot be quietly labelled successful delivery.",
         "The correct documents and responsibilities can vary by carriage arrangement."
       ],
-      example: "The Dublin receiving warehouse accepts the pallet and the carrier supplies a delivery record.",
+      example: "The Place B receiving warehouse accepts the pallet and the carrier supplies a delivery record.",
       question: "What would you do differently if the warehouse refused the pallet?",
       related: ["K09", "K11"],
       maturity: "introductory"
@@ -164,7 +164,7 @@ window.FREIGHT_BOOK = {
   cases: [
     {
       id: "C001", number: "001", title: "The first pallet",
-      route: "Navan → Dublin", mode: "Domestic road freight",
+      route: "Place A → Place B", mode: "Domestic road freight",
       description: "A company needs an ordinary pallet delivered to another warehouse on the next working day.",
       assumptions: [
         "One fictional shipment: one ordinary pallet, approximately 200 kg, no special handling assumed.",
@@ -175,7 +175,7 @@ window.FREIGHT_BOOK = {
       stages: [
         {
           id: "S01", title: "Receive the enquiry",
-          scene: "The customer calls: 'Can you move one pallet from Navan to Dublin tomorrow?'",
+          scene: "The customer calls: 'Can you move one pallet from Place A to Place B tomorrow?'",
           task: "Understand the forwarder's role and gather the missing shipment facts before promising anything.",
           example: "Ask what the goods are, how they are packed, dimensions and weight, exact collection and delivery details, timing and loading/unloading conditions.",
           requires: ["K01", "K02", "K03"]
@@ -203,7 +203,7 @@ window.FREIGHT_BOOK = {
         },
         {
           id: "S05", title: "Confirm delivery and settle",
-          scene: "The carrier says the pallet reached the Dublin warehouse.",
+          scene: "The carrier says the pallet reached the Place B warehouse.",
           task: "Obtain delivery evidence, notice any exception, and understand the invoices and payment timing.",
           example: "Record delivery confirmation, invoice the customer and account for the supplier invoice.",
           requires: ["K10", "K11"]
