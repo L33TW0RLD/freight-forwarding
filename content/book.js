@@ -1,6 +1,6 @@
 /* Authored learning content. Plain JavaScript data allows index.html to work from file:// without a server. */
 window.FREIGHT_BOOK = {
-  version: "0.1.0",
+  version: "0.2.0",
   title: "Freight Forwarding",
   subtitle: "A living manual, built one road-freight case at a time.",
   scope: "Domestic road freight · Generalized · Independent forwarder",
@@ -8,7 +8,7 @@ window.FREIGHT_BOOK = {
     name: "The Forwarder",
     startingRole: "Observer",
     description: "A fictional self-employed freight forwarder. No truck, driver, warehouse or previous forwarding experience. He arranges third-party road transport.",
-    note: "The profile measures progress through fictional exercises. It never certifies professional competence, legal authorisation or practical experience."
+    note: "The case records what the fictional forwarder actually says or does. Your study log records your own assessment."
   },
   groups: [
     { id: "G01", title: "The people and the request", description: "Who is involved, and what needs to move?" },
@@ -27,7 +27,21 @@ window.FREIGHT_BOOK = {
       ],
       example: "In our fictional case, the forwarder receives the enquiry and arranges a haulier to drive the pallet to Place B.",
       question: "Can you describe the customer, forwarder and haulier as three distinct parties, without confusing their responsibilities?",
-      related: ["K03", "K08"],
+      related: ["K12", "K03", "K08"],
+      maturity: "introductory"
+    },
+    {
+      id: "K12", group: "G01", title: "Understanding a freight enquiry",
+      summary: "An enquiry tells you what someone wants. Before you can find out whether it can be done, you need to understand what they mean.",
+      principles: [
+        "Requested ≠ Possible ≠ Committed.",
+        "Requested is the outcome the customer asks for. The words “next working day” give a day but leave open which event should happen then.",
+        "Possible means there is a way to meet the clarified request. At the point of enquiry, feasibility is still unknown.",
+        "Committed means someone has agreed to do something specific. Asking a clarifying question makes no promise."
+      ],
+      example: "If the customer means collection at Place A, delivery might happen later. If they mean delivery at Place B, the pallet must already have been collected. The same words can describe two different jobs.",
+      question: "What would you ask the customer first? What could you write down after asking, while you wait for their answer?",
+      related: ["K01"],
       maturity: "introductory"
     },
     {
@@ -165,24 +179,24 @@ window.FREIGHT_BOOK = {
     {
       id: "C001", number: "001", title: "The first pallet",
       route: "Place A → Place B", mode: "Domestic road freight",
-      description: "A company needs an ordinary pallet delivered to another warehouse on the next working day.",
-      assumptions: [
-        "One fictional shipment: one ordinary pallet, approximately 200 kg, no special handling assumed.",
-        "The forwarder owns no vehicle and hires a separate haulier.",
-        "Carrier quote: 100 units; customer price: 130 units. Figures are invented for learning.",
-        "Addresses, commodity, dimensions, access requirements, terms, liability and tax treatment require confirmation in a real transaction."
-      ],
+      description: "A customer calls an independent forwarder for the first time.",
       stages: [
         {
           id: "S01", title: "Receive the enquiry",
-          scene: "The customer calls: 'Can you move one pallet from Place A to Place B tomorrow?'",
-          task: "Understand the forwarder's role and gather the missing shipment facts before promising anything.",
-          example: "Ask what the goods are, how they are packed, dimensions and weight, exact collection and delivery details, timing and loading/unloading conditions.",
-          requires: ["K01", "K02", "K03"]
+          scene: "Can you move one ordinary pallet from Place A to Place B on the next working day?",
+          decision: {
+            id: "D01", title: "Interpret the enquiry",
+            prompt: "What does “next working day” refer to? Before giving the customer an answer, the forwarder needs to know which end of the journey has the deadline.",
+            reply: "When you say ‘next working day’, do you mean collection at Place A or delivery at Place B?",
+            outcome: "The customer has asked for a move. Whether it is possible is still open, and the forwarder has made no commitment.",
+            capability: "Clarifies whether the requested day applies to collection or delivery before making a promise."
+          },
+          requires: ["K12", "K01"]
         },
         {
           id: "S02", title: "Identify a suitable haulier",
           scene: "The requested movement is now described well enough to approach carriers.",
+          assumption: "For this stage, assume the pallet weighs about 200 kg and needs ordinary handling. The carrier offer below uses invented units.",
           task: "Decide what makes a carrier suitable and obtain an offer that actually matches the job.",
           example: "Provide clear shipment details to a suitable haulier. Receive a hypothetical 100 units offer with timing and conditions specified.",
           requires: ["K04", "K05"]
