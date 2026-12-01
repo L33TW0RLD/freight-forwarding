@@ -1,4 +1,4 @@
-# FOUNDATION · V0.1
+# Foundation
 
 ## Mission
 
@@ -33,7 +33,7 @@ A topic is maintained in **one place**, linked from as many case stages as requi
 
 **C001 · The first pallet:** a customer wants one ordinary pallet moved from Place A to Place B on the next working day. The character is an independent forwarder using a third-party haulier. The introductory stages are:
 
-1. Receive the enquiry.
+1. Receive the enquiry. In D01 the forwarder asks whether the next working day applies to collection or delivery. K12 and K01 support this decision.
 2. Identify a suitable haulier.
 3. Quote the customer.
 4. Confirm and follow the movement.
@@ -49,7 +49,7 @@ Initial rates are hypothetical **currency-neutral units**, not a claim about rea
 
 Each case stage separately stores whether the reader **recorded practice**. A case is considered **rehearsed** only when all stages are marked practised and their topic prerequisites are marked applied.
 
-Levels are summary **learning milestones**. They never represent professional accreditation, sufficient legal knowledge, actual job experience or readiness to serve customers.
+The profile lists demonstrated actions from the fictional narrative, each with a link to the exchange that shows it. Chapter maturity belongs to the authored text. Topic statuses, stage practice and case rehearsals belong to the reader’s self-reported study log.
 
 ## Evidence discipline
 
@@ -72,6 +72,7 @@ The data file exposes a single `window.FREIGHT_BOOK` object:
 - `groups[]`: reference-book section identifiers and titles.
 - `knowledge[]`: stable topic IDs such as `K01`, chapter body, connections, self-check prompts.
 - `cases[]`: stable case IDs such as `C001` and stage IDs such as `S01`, with `requires[]` pointing to topic IDs.
+- A stage may include a `decision` with its ID, question, worked reply, outcome and the capability that the reply demonstrates.
 - `character`: the fictional subject and scope.
 
 Extend this file to add new cases and concepts. Keep IDs stable, because personal progress and notes refer to them. Never duplicate chapters to make them appear in multiple cases.
