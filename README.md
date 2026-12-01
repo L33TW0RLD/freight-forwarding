@@ -1,41 +1,36 @@
 # Freight Forwarding · Living Manual
 
-A **personal, offline-first road-freight learning notebook**. The project follows one fictional independent freight forwarder from his first domestic road-freight enquiry. Each case reveals prerequisite knowledge, each prerequisite links to the reference manual, and demonstrated experience builds the character profile.
+A personal, offline road-freight textbook and notebook. One fictional independent forwarder learns through cases. Case 001 begins with a customer asking to move one ordinary pallet from Place A to Place B on the next working day.
 
-## Boundaries
+## Open on Windows
 
-**Place A and Place B are deliberately abstract.** The opening case assumes no specific country, road, distance, carrier rate or transport legislation. Geographic and regulatory detail will be introduced only when a later case needs it.
+1. Download the ZIP from the branch you want to read and choose **Extract All**. You can also use an existing Git checkout.
+2. Keep `index.html`, `assets` and `content` together in a folder you intend to keep.
+3. Double-click **index.html**. To select a browser, right-click the file, choose **Open with**, and select Edge or Chrome. From PowerShell in the same folder, `Start-Process .\index.html` opens it in your default browser.
 
+The reader loads its scripts and stylesheet from that folder. Once you have the files, you can disconnect. The reader needs only the browser.
 
-- **In scope:** a generalized domestic road-freight setting, a fictional self-employed forwarder, progressively deeper case studies, prerequisite knowledge, personal notes, a local HTML reader.
-- **Not in scope:** sea/air transport, an operational transport management system, carrier integrations, quoting tools, cloud accounts, artificial gamification or a backend service.
+## Read and keep notes
 
-## Open locally
+- **Case Studies** opens one stage at a time. In the first decision, consider what “next working day” means, then open the forwarder’s reply. Follow K12 or K01 and use the return link to get back to that stage.
+- **The Manual** collects the reusable chapters. Search by phrase or by an ID such as `D01` or `K12`. Press `/` to focus search. In a narrow window, **Contents** opens the navigation and `Esc` closes it.
+- **The Forwarder** links a demonstrated action to the passage where the character performs it. Your chapter statuses and stage practice appear in a separate study log. Reading a page leaves this log alone.
+- Case notes are shared across the stages of that case. Each chapter and the character profile have their own notes.
 
-Download or clone this repository. Open **`index.html`** in a desktop browser. No internet, installation or development server required.
+### Back up your notebook
 
-## How to use
+Use **Notebook → Export notebook** to download your notes, chapter statuses and practice records as JSON. **Import notebook** checks the file and asks before replacing your current entries. V0.1 notebooks use the same format.
 
-1. Read **Case 001** (one pallet from Place A to Place B).
-2. Follow the case stage's knowledge prerequisites into the **Manual**.
-3. Self-assess each knowledge topic as *New*, *Exploring*, or *Applied*. These indicate study progress, **not professional accreditation**.
-4. Keep personal notes in the reader, and use **Export notebook** regularly to download a backup of notes and progress. **Import notebook** restores that backup.
-5. The authored case/knowledge content is stored in `content/book.js`. Extend or revise the source as the research develops.
+Browser storage for local files can be restricted or cleared. Keep an export before moving the folder, changing browsers or clearing browsing data. If a storage warning appears, export before closing or reloading. Keep the backup somewhere private.
 
-> Browser storage on `file://` pages is browser-dependent and is not a robust backup. Keep exported notebook files safe. No data leaves your computer through this website.
+## Extend the book
 
-## Project structure
+| File | Purpose |
+| --- | --- |
+| `content/book.js` | Authored cases, stages, decisions, character and linked knowledge chapters |
+| `assets/app.js` | Reading navigation, search, study log, notes and JSON backups |
+| `assets/style.css` and `index.html` | Book layout, navigation and local entry point |
+| [Learning foundation](docs/FOUNDATION.md) | Method, scope and stable content IDs |
+| [V0.2 verification](docs/VERIFICATION_V0.2.md) | Browser checks, Windows launch and smoke test |
 
-```text
-index.html             local reading interface
-assets/style.css       book-like presentation
-assets/app.js          reader, search, progress, notes, backup
-content/book.js        fictional case, linked knowledge prerequisites
-docs/FOUNDATION.md     methodology, scope, growth rules
-```
-
-## Principles
-
-**One case at a time.** Start with the simplest viable movement, add only the knowledge needed to handle it responsibly, then increase complexity. No fixed 400-page syllabus, no unnecessary software engineering. Distinguish fictional assumptions, industry facts, unverified hypotheses and personal notes. Every case can point to many knowledge topics; each topic is maintained in one place.
-
-Version: **V0.1 · Foundation**. The content is illustrative learning material, not a professional or legal operating guide.
+The opening case leaves country, distance, regulations and currency unspecified. Later stages label invented figures in context. The manual grows when a case calls for a new decision.

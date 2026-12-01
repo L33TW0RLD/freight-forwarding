@@ -4,60 +4,57 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta name="description" content="A personal offline road-freight learning manual built around practical cases and prerequisites.">
+  <meta name="description" content="An offline road-freight textbook and personal notebook, built one case at a time.">
   <title>Freight Forwarding · Living Manual</title>
+  <link rel="icon" href="data:,">
   <link rel="stylesheet" href="assets/style.css">
   <script defer src="content/book.js"></script>
   <script defer src="assets/app.js"></script>
 </head>
 <body>
+  <button type="button" class="skip-link" id="skip">Skip to reading</button>
   <div class="shell">
     <aside class="sidebar" id="sidebar" aria-label="Book navigation">
       <div class="brand">
-        <span class="brand-mark" aria-hidden="true">F<span class="brand-dot">.</span></span>
-        <span>
-          <strong>Freight Forwarding</strong>
-          <small>THE LIVING MANUAL</small>
-        </span>
+        <span class="brand-mark" aria-hidden="true">F.</span>
+        <div><strong>Freight Forwarding</strong><small>Living manual</small></div>
       </div>
-
-      <p class="side-label">YOUR WORKSPACE</p>
-      <nav class="primary-nav" aria-label="Main views">
-        <button type="button" class="nav-link" data-route="case"><span class="nav-symbol" aria-hidden="true">◈</span> Case studies</button>
-        <button type="button" class="nav-link" data-route="manual"><span class="nav-symbol" aria-hidden="true">▤</span> The manual</button>
-        <button type="button" class="nav-link" data-route="character"><span class="nav-symbol" aria-hidden="true">◎</span> The forwarder</button>
+      <nav class="primary-nav" aria-label="Book views">
+        <a data-view="case" href="#/case">Case Studies</a>
+        <a data-view="manual" href="#/manual">The Manual</a>
+        <a data-view="character" href="#/character">The Forwarder</a>
       </nav>
-      <div id="outline" class="outline" aria-label="Chapter outline"></div>
-
-      <div class="side-bottom">
-        <span class="online-dot" aria-hidden="true"></span>
-        <div><strong>Private · Offline</strong><small>Everything stays on this device</small></div>
-      </div>
+      <nav id="outline" class="outline" aria-label="Reading outline"></nav>
+      <div class="edition">Road freight <span>Reader V0.2</span></div>
     </aside>
-
     <div class="workspace">
       <header class="topbar">
-        <button class="mobile-menu" type="button" id="menu-button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-        <div class="breadcrumbs" id="breadcrumbs">Case studies <span>/</span> Case 001</div>
+        <button id="menu-button" class="menu-button" type="button" aria-controls="sidebar" aria-expanded="false">Contents</button>
+        <nav class="breadcrumbs" id="breadcrumbs" aria-label="Reading location"></nav>
         <div class="top-actions">
           <label class="search-wrap">
-            <span aria-hidden="true">⌕</span>
-            <input id="search-input" type="search" placeholder="Search knowledge" aria-label="Search knowledge" autocomplete="off">
-            <kbd>/</kbd>
+            <input id="search-input" type="search" placeholder="Search the book" aria-label="Search the book" autocomplete="off">
+            <kbd aria-hidden="true">/</kbd>
           </label>
-          <button type="button" class="icon-button" data-action="export" title="Export notes and progress" aria-label="Export notebook">⇩</button>
-          <button type="button" class="icon-button" data-action="import" title="Import saved notebook" aria-label="Import notebook">⇧</button>
+          <details id="notebook-menu" class="backup-menu">
+            <summary>Notebook</summary>
+            <div class="backup-panel">
+              <p>Browser storage can be cleared. Export a copy to keep your notes and study log.</p>
+              <button type="button" data-action="export">Export notebook</button>
+              <button type="button" data-action="import">Import notebook</button>
+            </div>
+          </details>
         </div>
       </header>
-
+      <div id="storage-warning" class="storage-warning" role="status" hidden></div>
       <main id="app" class="reading-area" tabindex="-1">
-        <p>Opening the manual...</p>
+        <p>Opening the manual…</p>
+        <noscript><p>Enable JavaScript to read the cases and use the notebook.</p></noscript>
       </main>
-      <footer class="footer">FREIGHT FORWARDING · V0.1 <span>Independent study, not professional certification</span></footer>
+      <footer class="footer">Freight Forwarding <span>Living manual · V0.2</span></footer>
     </div>
   </div>
   <input id="import-file" type="file" accept=".json,application/json" hidden>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <noscript><p class="no-script">This local manual uses JavaScript to connect the character, chapters, and case prerequisites. Please enable JavaScript.</p></noscript>
 </body>
 </html>
