@@ -77,8 +77,8 @@ window.FREIGHT_BOOK = {
         "Confirm availability, price, timings, included services and conditions.",
         "A quotation is not the same thing as a confirmed transport booking."
       ],
-      example: "For learning purposes, one suitable haulier quotes €100 before any additional costs or tax considerations.",
-      question: "What details must you confirm before considering the €100 offer usable?",
+      example: "For learning purposes, one suitable haulier quotes 100 units before any additional costs or tax considerations.",
+      question: "What details must you confirm before considering the 100 units offer usable?",
       related: ["K03", "K04", "K06"],
       maturity: "introductory"
     },
@@ -90,7 +90,7 @@ window.FREIGHT_BOOK = {
         "Unknown or conditional charges must not be silently treated as fixed.",
         "Price acceptance and service commitments should be recorded."
       ],
-      example: "The forwarder offers €130 for the defined movement, subject to the agreed scope and conditions.",
+      example: "The forwarder offers 130 units for the defined movement, subject to the agreed scope and conditions.",
       question: "What could cause the price or service promise to change after the customer accepts?",
       related: ["K05", "K07", "K08"],
       maturity: "introductory"
@@ -99,12 +99,12 @@ window.FREIGHT_BOOK = {
       id: "K07", group: "G03", title: "Distinguish margin from profit",
       summary: "The difference between customer revenue and direct carrier cost is not the owner's take-home pay.",
       principles: [
-        "Illustrative customer price: €130. Illustrative carrier cost: €100. Difference: €30.",
-        "That €30 is gross contribution before overheads, payment risk, unforeseen costs and tax; treatment depends on the accounting model.",
+        "Illustrative customer price: 130 units. Illustrative carrier cost: 100 units. Difference: 30 units.",
+        "That 30 units is gross contribution before overheads, payment risk, unforeseen costs and tax; treatment depends on the accounting model.",
         "Margin percentage and markup percentage are different calculations."
       ],
-      example: "On the simplified numbers, (€130 − €100) / €130 ≈ 23.1% gross margin. The markup on carrier cost is 30%.",
-      question: "Why does a €30 positive spread not necessarily mean €30 net profit?",
+      example: "On the simplified numbers, (130 units − 100 units) / 130 units ≈ 23.1% gross margin. The markup on carrier cost is 30%.",
+      question: "Why does a 30 units positive spread not necessarily mean 30 units net profit?",
       related: ["K05", "K06", "K11"],
       maturity: "introductory"
     },
@@ -155,7 +155,7 @@ window.FREIGHT_BOOK = {
         "Customer payment dates and carrier payment dates may differ; cash flow matters even on profitable shipments.",
         "Maintain a traceable record linking the booking, delivered service, supplier cost and customer invoice."
       ],
-      example: "The forwarder invoices €130 and receives a €100 carrier invoice; actual payment dates have yet to occur.",
+      example: "The forwarder invoices 130 units and receives a 100 units carrier invoice; actual payment dates have yet to occur.",
       question: "What happens if the haulier must be paid before the customer pays?",
       related: ["K07", "K10"],
       maturity: "introductory"
@@ -169,7 +169,7 @@ window.FREIGHT_BOOK = {
       assumptions: [
         "One fictional shipment: one ordinary pallet, approximately 200 kg, no special handling assumed.",
         "The forwarder owns no vehicle and hires a separate haulier.",
-        "Carrier quote: €100; customer price: €130. Figures are invented for learning.",
+        "Carrier quote: 100 units; customer price: 130 units. Figures are invented for learning.",
         "Addresses, commodity, dimensions, access requirements, terms, liability and tax treatment require confirmation in a real transaction."
       ],
       stages: [
@@ -184,14 +184,14 @@ window.FREIGHT_BOOK = {
           id: "S02", title: "Identify a suitable haulier",
           scene: "The requested movement is now described well enough to approach carriers.",
           task: "Decide what makes a carrier suitable and obtain an offer that actually matches the job.",
-          example: "Provide clear shipment details to a suitable haulier. Receive a hypothetical €100 offer with timing and conditions specified.",
+          example: "Provide clear shipment details to a suitable haulier. Receive a hypothetical 100 units offer with timing and conditions specified.",
           requires: ["K04", "K05"]
         },
         {
           id: "S03", title: "Quote the customer",
-          scene: "The haulier can do the work for a hypothetical €100. The forwarder must decide what to charge.",
+          scene: "The haulier can do the work for a hypothetical 100 units. The forwarder must decide what to charge.",
           task: "Define the customer-facing offer, understand direct cost versus margin, and avoid treating the spread as net profit.",
-          example: "Offer €130 for the stated scope. The €30 difference is illustrative gross contribution, not take-home profit.",
+          example: "Offer 130 units for the stated scope. The 30 units difference is illustrative gross contribution, not take-home profit.",
           requires: ["K06", "K07"]
         },
         {
